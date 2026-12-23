@@ -678,6 +678,81 @@
         padding: 44px 20px 56px;
       }
     }
+    /* =========================================================
+   BẢN VÁ BỐ CỤC - LÁI XE VỮNG VÀNG (THẦY NGUYỄN HOÀNG)
+   Dán vào ngay TRƯỚC thẻ </style> trong file index.html
+   ========================================================= */
+
+/* 1. Sửa 4 thẻ "Vì Sao Học Viên Tin Tưởng" thành lưới 2x2 cân đối
+   (Thay .benefits-grid bằng tên class thực tế nếu khác) */
+@media (min-width: 768px) {
+  .benefits-grid,
+  .features-grid,
+  .values-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+}
+
+/* 2. Sửa 5 thẻ "5 Phòng Thực Chiến": cho Phòng 5 trải ngang hết 2 cột
+   (Thay .rooms-grid bằng tên class thực tế nếu khác) */
+@media (min-width: 768px) {
+  .rooms-grid,
+  .curriculum-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px !important;
+  }
+  .rooms-grid > :last-child:nth-child(odd),
+  .curriculum-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* 3. Sửa 3 thẻ "Những Câu Nói Giúp Bình Tĩnh" thành 3 cột ngang
+   (Thay .quotes-grid bằng tên class thực tế nếu khác) */
+@media (min-width: 992px) {
+  .quotes-grid,
+  .calm-quotes-grid,
+  .style-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+  }
+}
+
+/* 4. Sửa nút nổi Gọi điện & Zalo không che form đăng ký */
+.floating-buttons,
+.float-actions,
+.fab-container {
+  right: 14px !important;
+  bottom: 14px !important;
+  gap: 10px !important;
+  z-index: 999 !important;
+}
+
+.floating-buttons a,
+.float-actions a,
+.fab-container a {
+  width: 48px !important;
+  height: 48px !important;
+  font-size: 13px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Tạo khoảng trống bên phải form & đáy trang để không bao giờ bị nút nổi đè */
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 80px !important;
+  }
+  form,
+  .register-form,
+  .contact-section {
+    padding-right: 76px !important;
+    box-sizing: border-box !important;
+  }
+}
   </style>
 </head>
 <body>
