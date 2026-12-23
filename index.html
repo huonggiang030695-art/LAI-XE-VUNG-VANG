@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lái Xe Vững Vàng - Thầy Nguyễn Hoàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F2B46;
+      --navy-dark: #0A1E31;
+      --navy-light: #1A3E61;
+      --amber: #F59E0B;
+      --amber-hover: #D97706;
+      --white: #FFFFFF;
+      --bg-soft: #F4F7FA;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 43, 70, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.65;
+    }
+
+    /* Thanh điều hướng */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 43, 70, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--amber);
+      color: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #CBD5E1;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .font-controls {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .font-btn.active, .font-btn:hover {
+      background: var(--amber);
+      color: var(--navy-dark);
+    }
+
+    .nav-cta {
+      background: var(--amber);
+      color: var(--navy-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--amber-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      padding: 64px 20px 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--amber) 0px,
+        var(--amber) 40px,
+        transparent 40px,
+        transparent 68px
+      );
+      opacity: 0.85;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #FCD34D;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h2 .highlight {
+      color: var(--amber);
+    }
+
+    .hero-slogan {
+      font-size: 1.15rem;
+      color: #E2E8F0;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--navy-dark);
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--white);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 28px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .avatar-ring {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 5px solid var(--amber);
+      background: var(--navy-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 3.2rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      margin-bottom: 14px;
+    }
+
+    .contact-pill {
+      display: inline-block;
+      background: var(--white);
+      color: var(--navy);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    /* Các section chung */
+    section {
+      padding: 64px 20px;
+    }
+
+    .bg-soft {
+      background: var(--bg-soft);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-header .tag {
+      color: var(--amber-hover);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Lưới 4 điểm khác biệt */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(15, 43, 70, 0.08);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    /* 5 Phòng thực chiến */
+    .rooms-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .room-card {
+      background: var(--white);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .room-num {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--amber-hover);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .room-card h3 {
+      color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .room-mantra {
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      font-size: 0.92rem;
+    }
+
+    /* Lời nói mẫu của thầy */
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .quote-card {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: relative;
+    }
+
+    .quote-card::before {
+      content: "“";
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 4rem;
+      color: rgba(245, 158, 11, 0.25);
+      line-height: 1;
+    }
+
+    .quote-card p {
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-card span {
+      color: var(--amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Form đăng ký & cấu hình SĐT/Zalo */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .info-box h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--amber);
+    }
+
+    .info-item {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      align-items: flex-start;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .info-item span, .info-item a {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .form-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-box h3 {
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--amber);
+      color: var(--navy-dark);
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--amber-hover);
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 28px 20px;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--amber);
+    }
+
+    /* Nút nổi góc màn hình */
+    .floating-actions {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 99;
+    }
+
+    @keyframes float-pulse {
+      0% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      70% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes float-shake {
+      0%, 100% { transform: rotate(0deg) scale(1.06); }
+      20% { transform: rotate(-10deg) scale(1.06); }
+      40% { transform: rotate(10deg) scale(1.06); }
+      60% { transform: rotate(-8deg) scale(1.06); }
+      80% { transform: rotate(8deg) scale(1.06); }
+    }
+
+    .float-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease;
+    }
+
+    .float-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: inherit;
+      z-index: -1;
+      animation: float-pulse 1.8s infinite ease-out;
+    }
+
+    .float-btn:hover,
+    .float-btn:active {
+      animation: float-shake 0.45s ease-in-out;
+    }
+
+    .float-call {
+      background: #16a34a;
+      color: var(--white);
+      font-size: 1.4rem;
+    }
+
+    .float-zalo {
+      background: #0068ff;
+      color: var(--white);
+      font-size: 0.88rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-inner, .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 44px 20px 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">🚗</div>
+        <div class="brand-text">
+          <h1>Lái Xe Vững Vàng</h1>
+          <span>Thầy Giáo Nguyễn Hoàng • Hồng Lĩnh, Hà Tĩnh</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+          <button class="font-btn active" onclick="setFontSize(16, this)">A</button>
+          <button class="font-btn" onclick="setFontSize(18, this)">A+</button>
+          <button class="font-btn" onclick="setFontSize(20, this)">A++</button>
+        </div>
+        <a href="#dang-ky" class="nav-cta">Đăng Ký Học Thử</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">⭐ Đào Tạo Lái Xe Thực Chiến • Hồng Lĩnh, Hà Tĩnh</span>
+        <h2>Lái Xe Vững Vàng <br><span class="highlight">Thầy Nguyễn Hoàng</span></h2>
+        <p class="hero-slogan">
+          “Không Quát Mắng – Không Áp Lực – Vững Tay Lái, An Toàn Suốt Đời.”
+        </p>
+        <div class="hero-btns">
+          <a href="#dang-ky" class="btn-primary">✍️ Đăng Ký Tư Vấn Ngay</a>
+          <a id="heroZaloBtn" href="https://zalo.me/0912880398" target="_blank" rel="noopener noreferrer" class="btn-outline">💬 Nhắn Zalo Thầy Hoàng</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="avatar-ring"><img src="thay-hoang.jpg" alt="Thầy giáo Nguyễn Hoàng - Lái Xe Vững Vàng" style="width: 100%; height: 100%; object-fit: cover; object-position: top;" /></div>
+        <h3>Thầy Nguyễn Hoàng</h3>
+        <div style="display: inline-block; background: var(--amber); color: var(--navy-dark); font-weight: 800; font-size: 0.85rem; padding: 6px 14px; border-radius: 999px; margin: 6px 0 12px;">🚗 Chuyên đào tạo: Hạng B1 & Xe Số Tự Động</div>
+        <p>Chuyên đào tạo lái xe Hạng B1 & Số tự động — hướng dẫn lý thuyết, sa hình, phố đông & đường cao tốc tại Hồng Lĩnh, Hà Tĩnh</p>
+        <a href="tel:0912880398" class="contact-pill" id="heroPhoneDisplay">Hotline: 0912 880 398</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ly-do">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Giá Trị Khác Biệt</span>
+        <h2>Vì Sao Học Viên Tin Tưởng Học Cùng Thầy Hoàng?</h2>
+        <p>Phương pháp sư phạm nhẹ nhàng, khoa học giúp người mới bắt đầu hết run tay và tự tin làm chủ vô-lăng.</p>
+      </div>
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="feature-icon">🗣️</div>
+          <h3>Lời Nói Nhẹ Nhàng</h3>
+          <p>Áp dụng quy tắc “Nói trước 5 giây – Tối đa 5 chữ”, không quát mắng, không làm học viên giật mình hay áp lực.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧭</div>
+          <h3>Hệ Thống 5 Phòng</h3>
+          <p>Học bài bản từ Quan sát/Đèn/Vạch đến Phố đông, Cao tốc, Ban đêm và Tự đúc kết kinh nghiệm sau mỗi buổi.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Mẹo Thi Nhớ Nhanh</h3>
+          <p>Công thức giải sa hình “Chớm – Ưu – Đường – Phải – Hướng” cùng bộ từ khóa lý thuyết cực dễ thuộc, nhớ lâu.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Vững Ra Đường Đời</h3>
+          <p>Không chỉ dạy để thi đỗ sát hạch mà rèn tư duy lái xe phòng vệ để an toàn tuyệt đối cho bản thân và gia đình.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="giao-trinh" class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Giáo Trình Độc Quyền</span>
+        <h2>5 Khẩu Quyết Vàng Trong 5 Phòng Thực Chiến</h2>
+        <p>Ngắn gọn, dễ nhớ, áp dụng được ngay khi ngồi sau vô-lăng.</p>
+      </div>
+      <div class="rooms-list">
+        <div class="room-card">
+          <div class="room-num">Phòng 1</div>
+          <h3>Quan Sát, Đèn Xanh/Đỏ & Vạch Đường</h3>
+          <div class="room-mantra">“Mắt quét 3 tầng từ xa — Đèn xanh còn 3 giây thì buông ga — Vạch liền như tường, tuyệt đối không đè.”</div>
+        </div>
+        <div class="room-card">
+          <div class="room-num">Phòng 2</div>
+          <h3>Đi Phố Đông & Kiểm Soát Điểm Mù</h3>
+          <div class="room-mantra">“Thấy lốp sau xe trước mới dừng — Chuyển làn đủ 3 bước: Xi-nhan, Gương, Liếc vai.”</div>
+        </div>
+        <div class="room-card">
+          <div class="room-num">Phòng 3</div>
+          <h3>Bản Lĩnh Đường Cao Tốc</h3>
+          <div class="room-mantra">“Đúng làn, đủ 3 giây khoảng cách, chuyển làn dứt khoát và không bao giờ nấp điểm mù xe lớn.”</div>
+        </div>
+        <div class="room-card">
+          <div class="room-num">Phòng 4</div>
+          <h3>Lái Xe Ban Đêm & Mưa Trơn</h3>
+          <div class="room-mantra">“Chói đèn thì liếc mép phải đường — Tầm nhìn đến đâu, tốc độ an toàn chỉ đến đó.”</div>
+        </div>
+        <div class="room-card">
+          <div class="room-num">Phòng 5</div>
+          <h3>Tự Lập Kinh Nghiệm Bền Vững</h3>
+          <div class="room-mantra">“Kiểm soát cảm xúc trước khi kiểm soát vô-lăng — Tắt máy dành 5 phút viết 3 dòng rút kinh nghiệm.”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="phong-cach">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Phong Cách Trên Xe</span>
+        <h2>Những Câu Nói Giúp Học Viên Luôn Bình Tĩnh</h2>
+      </div>
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <p>“Đèn xanh sắp hết rồi… mình buông ga, dừng lượt sau cho nhàn em ạ.”</p>
+          <span>— Giảm ngay tâm lý cố vượt</span>
+        </div>
+        <div class="quote-card">
+          <p>“Thả lỏng vai xuống một chút nào. Hít sâu một hơi. Xe đang nghe lời em rất ngoan.”</p>
+          <span>— Xóa tan sự căng cứng tay lái</span>
+        </div>
+        <div class="quote-card">
+          <p>“Cứ làm đúng nhịp của mình, xe sau họ tự chờ được.”</p>
+          <span>— Tự tin đi qua phố đông</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dang-ky" class="bg-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag">Liên Hệ Ngay</span>
+        <h2>Đăng Ký Học Lái Xe & Tư Vấn Lộ Trình</h2>
+        <p>Để lại thông tin bên dưới để thầy Nguyễn Hoàng tư vấn lịch học phù hợp nhất cho bạn.</p>
+      </div>
+      <div class="contact-wrapper">
+        <div class="info-box">
+          <h3>Thông Tin Thầy Nguyễn Hoàng</h3>
+          <p>Học viên cũ quý mến có thể giới thiệu bạn bè, người thân đăng ký trực tiếp tại đây.</p>
+          <div class="info-item">
+            <div>📞</div>
+            <div>
+              <strong>Hotline tư vấn</strong>
+              <a href="tel:0912880398" id="infoPhone">0912 880 398</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <div>💬</div>
+            <div>
+              <strong>Zalo hỗ trợ học viên</strong>
+              <a href="https://zalo.me/0912880398" target="_blank" rel="noopener noreferrer" id="infoZalo">0912 880 398</a>
+            </div>
+          </div>
+          <div class="info-item">
+            <div>📍</div>
+            <div>
+              <strong>Khu vực dạy / Sân tập</strong>
+              <span id="infoAddress">Hồng Lĩnh, Hà Tĩnh</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-box">
+          <h3>Phiếu Đăng Ký Học Thử / Tư Vấn</h3>
+          <form id="registerForm">
+            <div class="form-group">
+              <label for="studentName">Họ và tên học viên *</label>
+              <input type="text" id="studentName" placeholder="Ví dụ: Trần Văn An" required>
+            </div>
+            <div class="form-group">
+              <label for="studentPhone">Số điện thoại / Zalo liên hệ *</label>
+              <input type="tel" id="studentPhone" placeholder="Nhập số điện thoại của bạn" required>
+            </div>
+            <div class="form-group">
+              <label for="courseType">Nhu cầu học</label>
+              <select id="courseType">
+                <option value="Học bằng B1 (Số tự động)">Học bằng B1 (Số tự động)</option>
+                <option value="Học bằng B2 (Số sàn)">Học bằng B2 (Số sàn)</option>
+                <option value="Bổ túc tay lái phố đông / cao tốc">Bổ túc tay lái phố đông / cao tốc</option>
+                <option value="Ôn tập sa hình & mẹo lý thuyết">Ôn tập sa hình & mẹo lý thuyết</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studentNote">Ghi chú thêm (nếu có)</label>
+              <textarea id="studentNote" rows="2" placeholder="Ví dụ: Muốn học cuối tuần hoặc buổi tối..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">🚀 Gửi Thông Tin Đăng Ký Qua Zalo</button>
+            <p class="form-note" id="formMsg">Bấm gửi để mở Zalo thầy Nguyễn Hoàng (0912 880 398) và tự động sao chép sẵn nội dung đăng ký.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Lái Xe Vững Vàng - Thầy Nguyễn Hoàng</strong> • Hồng Lĩnh, Hà Tĩnh • Hotline/Zalo: <strong>0912 880 398</strong></p>
+  </footer>
+
+  <!-- Nút gọi & Zalo nổi -->
+  <div class="floating-actions">
+    <a id="floatCall" href="tel:0912880398" class="float-btn float-call" aria-label="Gọi điện 0912 880 398" title="Gọi 0912 880 398">📞</a>
+    <a id="floatZalo" href="https://zalo.me/0912880398" target="_blank" rel="noopener noreferrer" class="float-btn float-zalo" aria-label="Nhắn Zalo 0912 880 398" title="Nhắn Zalo">Zalo</a>
+  </div>
+
+  <script>
+    // ================================================================
+    // 🔧 THÔNG TIN LIÊN HỆ THẦY NGUYỄN HOÀNG
+    // ================================================================
+    const THAY_CONFIG = {
+      soDienThoai: "0912880398",
+      soDienThoaiHienThi: "0912 880 398",
+      soZalo: "0912880398",
+      khuVuc: "Hồng Lĩnh, Hà Tĩnh"
+    };
+
+    // Cập nhật thông tin hiển thị & liên kết
+    const telHref = "tel:" + THAY_CONFIG.soDienThoai.replace(/\s+/g, "");
+    const zaloHref = "https://zalo.me/" + THAY_CONFIG.soZalo.replace(/\s+/g, "");
+
+    document.getElementById("heroPhoneDisplay").textContent = "Hotline: " + THAY_CONFIG.soDienThoaiHienThi;
+    document.getElementById("heroPhoneDisplay").href = telHref;
+    document.getElementById("infoPhone").textContent = THAY_CONFIG.soDienThoaiHienThi;
+    document.getElementById("infoPhone").href = telHref;
+    document.getElementById("infoZalo").textContent = THAY_CONFIG.soDienThoaiHienThi;
+    document.getElementById("infoZalo").href = zaloHref;
+    document.getElementById("infoAddress").textContent = THAY_CONFIG.khuVuc;
+    document.getElementById("floatCall").href = telHref;
+    document.getElementById("floatZalo").href = zaloHref;
+    document.getElementById("heroZaloBtn").href = zaloHref;
+
+    // Chỉnh cỡ chữ (A / A+ / A++)
+    function setFontSize(size, btn) {
+      document.documentElement.style.fontSize = size + "px";
+      document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // Xử lý nút gửi đăng ký qua Zalo
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const phone = document.getElementById("studentPhone").value.trim();
+      const course = document.getElementById("courseType").value;
+      const note = document.getElementById("studentNote").value.trim();
+
+      const msg = `Chào thầy Nguyễn Hoàng! Em tên là ${name}, SĐT: ${phone}. Em muốn đăng ký tư vấn: ${course}.${note ? " Ghi chú: " + note : ""}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+
+      document.getElementById("formMsg").textContent = "✅ Đã sao chép nội dung đăng ký và đang mở Zalo thầy Nguyễn Hoàng! Bạn chỉ cần dán (Paste) và gửi.";
+      window.open(zaloHref, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
