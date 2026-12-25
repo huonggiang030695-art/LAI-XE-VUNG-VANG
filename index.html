@@ -604,18 +604,9 @@
     }
 
     @keyframes float-pulse {
-      0% {
-        transform: scale(1);
-        opacity: 0.7;
-      }
-      70% {
-        transform: scale(1.45);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1.45);
-        opacity: 0;
-      }
+      0% { transform: scale(1); opacity: 0.7; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
     }
 
     @keyframes float-shake {
@@ -678,81 +669,57 @@
         padding: 44px 20px 56px;
       }
     }
-    /* =========================================================
-   BẢN VÁ BỐ CỤC - LÁI XE VỮNG VÀNG (THẦY NGUYỄN HOÀNG)
-   Dán vào ngay TRƯỚC thẻ </style> trong file index.html
-   ========================================================= */
 
-/* 1. Sửa 4 thẻ "Vì Sao Học Viên Tin Tưởng" thành lưới 2x2 cân đối
-   (Thay .benefits-grid bằng tên class thực tế nếu khác) */
-@media (min-width: 768px) {
-  .benefits-grid,
-  .features-grid,
-  .values-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 24px !important;
-  }
-}
+    /* 1. Sửa 4 thẻ "Vì Sao Học Viên Tin Tưởng" thành lưới 2x2 cân đối */
+    @media (min-width: 768px) {
+      .grid-4 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+      }
+    }
 
-/* 2. Sửa 5 thẻ "5 Phòng Thực Chiến": cho Phòng 5 trải ngang hết 2 cột
-   (Thay .rooms-grid bằng tên class thực tế nếu khác) */
-@media (min-width: 768px) {
-  .rooms-grid,
-  .curriculum-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 24px !important;
-  }
-  .rooms-grid > :last-child:nth-child(odd),
-  .curriculum-grid > :last-child:nth-child(odd) {
-    grid-column: 1 / -1 !important;
-  }
-}
+    /* 2. Sửa 5 thẻ "5 Phòng Thực Chiến": cho Phòng 5 trải ngang hết 2 cột */
+    @media (min-width: 768px) {
+      .rooms-list {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+      }
+      .rooms-list > :last-child:nth-child(odd) {
+        grid-column: 1 / -1 !important;
+      }
+    }
 
-/* 3. Sửa 3 thẻ "Những Câu Nói Giúp Bình Tĩnh" thành 3 cột ngang
-   (Thay .quotes-grid bằng tên class thực tế nếu khác) */
-@media (min-width: 992px) {
-  .quotes-grid,
-  .calm-quotes-grid,
-  .style-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 20px !important;
-  }
-}
+    /* 3. Sửa 3 thẻ "Những Câu Nói Giúp Bình Tĩnh" thành 3 cột ngang */
+    @media (min-width: 992px) {
+      .quotes-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 20px !important;
+      }
+    }
 
-/* 4. Sửa nút nổi Gọi điện & Zalo không che form đăng ký */
-.floating-buttons,
-.float-actions,
-.fab-container {
-  right: 14px !important;
-  bottom: 14px !important;
-  gap: 10px !important;
-  z-index: 999 !important;
-}
-
-.floating-buttons a,
-.float-actions a,
-.fab-container a {
-  width: 48px !important;
-  height: 48px !important;
-  font-size: 13px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
-}
-
-/* Tạo khoảng trống bên phải form & đáy trang để không bao giờ bị nút nổi đè */
-@media (min-width: 768px) {
-  body {
-    padding-bottom: 80px !important;
-  }
-  form,
-  .register-form,
-  .contact-section {
-    padding-right: 76px !important;
-    box-sizing: border-box !important;
-  }
-}
+    /* 4. Sửa nút nổi Gọi điện & Zalo gọn hơn, không che form đăng ký */
+    .floating-actions {
+      right: 14px !important;
+      bottom: 14px !important;
+      gap: 10px !important;
+      z-index: 999 !important;
+    }
+    .float-btn {
+      width: 48px !important;
+      height: 48px !important;
+      font-size: 13px !important;
+    }
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 80px !important;
+      }
+      .form-box {
+        padding-right: 76px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -969,9 +936,6 @@
   </div>
 
   <script>
-    // ================================================================
-    // 🔧 THÔNG TIN LIÊN HỆ THẦY NGUYỄN HOÀNG
-    // ================================================================
     const THAY_CONFIG = {
       soDienThoai: "0912880398",
       soDienThoaiHienThi: "0912 880 398",
@@ -979,7 +943,6 @@
       khuVuc: "Hồng Lĩnh, Hà Tĩnh"
     };
 
-    // Cập nhật thông tin hiển thị & liên kết
     const telHref = "tel:" + THAY_CONFIG.soDienThoai.replace(/\s+/g, "");
     const zaloHref = "https://zalo.me/" + THAY_CONFIG.soZalo.replace(/\s+/g, "");
 
@@ -994,14 +957,12 @@
     document.getElementById("floatZalo").href = zaloHref;
     document.getElementById("heroZaloBtn").href = zaloHref;
 
-    // Chỉnh cỡ chữ (A / A+ / A++)
     function setFontSize(size, btn) {
       document.documentElement.style.fontSize = size + "px";
       document.querySelectorAll(".font-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     }
 
-    // Xử lý nút gửi đăng ký qua Zalo
     document.getElementById("registerForm").addEventListener("submit", function(e) {
       e.preventDefault();
       const name = document.getElementById("studentName").value.trim();
